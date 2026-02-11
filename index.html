@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainkos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="font-['Inter'] bg-gray-50">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/80 backdrop-blur-md shadow-sm z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2 cursor-pointer" onclick="showHome()">
+                    <i data-lucide="train-front" class="w-8 h-8 text-blue-600"></i>
+                    <span class="text-xl font-bold text-gray-900">Trainkos</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-blue-600 font-medium transition">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 font-medium transition">About</a>
+                    <a href="schedule.html" class="text-gray-700 hover:text-blue-600 font-medium transition">Schedule</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-600 font-medium transition">Contact</a>
+                    <button onclick="showMyBookings()" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 font-medium transition">
+                        <i data-lucide="ticket" class="w-4 h-4"></i>
+                        <span>My Bookings</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button class="hidden md:block bg-blue-600 text-white px-6 py-2 rounded-full font-medium hover:bg-blue-700 transition transform hover:scale-105">
+                        Sign In
+                    </button>
+                    <button class="md:hidden" onclick="toggleMobileMenu()">
+                        <i data-lucide="menu" class="w-6 h-6 text-gray-700"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <a href="index.html" class="block py-2 text-blue-600 font-medium">Home</a>
+                <a href="about.html" class="block py-2 text-gray-700">About</a>
+                <a href="schedule.html" class="block py-2 text-gray-700">Schedule</a>
+                <a href="contact.html" class="block py-2 text-gray-700">Contact</a>
+                <a href="#" onclick="showMyBookings()" class="block py-2 text-gray-700">My Bookings</a>
+                <button class="w-full bg-blue-600 text-white py-2 rounded-lg mt-2">Sign In</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div id="mainContent">
+        
+        <!-- Hero Section -->
+        <section class="relative pt-24 pb-12 lg:pt-32 lg:pb-24 bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 overflow-hidden">
+            <div class="absolute inset-0 bg-[url('https://themedialine.org/wp-content/uploads/2024/05/billboard-side-train-track-with-passing-locomotive-railway.jpg')] bg-cover bg-center opacity-40"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+            
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                    Travel Across the Country<br>
+                    <span class="text-blue-200">With Comfort & Style</span>
+                </h1>
+                <p class="text-xl text-blue-100 mb-12 max-w-2xl mx-auto">
+                    Book train tickets easily, choose your preferred seats, and enjoy a seamless journey experience.
+                </p>
+
+                <!-- Search Box -->
+                <div class="bg-white rounded-2xl shadow-2xl p-6 md:p-8 max-w-4xl mx-auto transform hover:scale-[1.02] transition-transform duration-300">
+                    <form id="searchForm" onsubmit="handleSearch(event)" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="relative">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">From</label>
+                            <div class="relative">
+                                <i data-lucide="map-pin" class="absolute left-3 top-3 w-5 h-5 text-gray-400"></i>
+                                <select id="fromStation" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none appearance-none bg-white" required>
+                                    <option value="">Select Station</option>
+                                    <option value="Pristina">Pristina</option>
+                                    <option value="Peja">Peja</option>
+                                    <option value="Ferizaj">Ferizaj</option>
+                                    <option value="Prizren">Prizren</option>
+                                    <option value="Podujeva">Podujeva</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">To</label>
+                            <div class="relative">
+                                <i data-lucide="map-pin" class="absolute left-3 top-3 w-5 h-5 text-gray-400"></i>
+                                <select id="toStation" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none appearance-none bg-white" required>
+                                    <option value="">Select Station</option>
+                                    <option value="Pristina">Pristina</option>
+                                    <option value="Peja">Peja</option>
+                                    <option value="Ferizaj">Ferizaj</option>
+                                    <option value="Prizren">Prizren</option>
+                                    <option value="Podujeva">Podujeva</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                            <div class="relative">
+                                <i data-lucide="calendar" class="absolute left-3 top-3 w-5 h-5 text-gray-400"></i>
+                                <input type="date" id="travelDate" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" required>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Passengers</label>
+                            <div class="relative">
+                                <i data-lucide="users" class="absolute left-3 top-3 w-5 h-5 text-gray-400"></i>
+                                <select id="passengers" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none appearance-none bg-white">
+                                    <option value="1">1 Passenger</option>
+                                    <option value="2">2 Passengers</option>
+                                    <option value="3">3 Passengers</option>
+                                    <option value="4">4 Passengers</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-4">
+                            <button type="submit" class="w-full bg-blue-600 text-white py-4 rounded-lg font-semibold text-lg hover:bg-blue-700 transition flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                                <i data-lucide="search" class="w-5 h-5"></i>
+                                <span>Search Trains</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Routes -->
+        <section id="routes" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Popular Routes</h2>
+                    <p class="text-gray-600">Most booked train routes this month</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Route 1 -->
+                    <div class="group cursor-pointer" onclick="quickSearch('New York', 'Washington DC')">
+                        <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                            <img src="https://i.ytimg.com/vi/qD0UA8J55p8/sddefault.jpg" alt="NYC to DC" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                            <div class="absolute bottom-0 left-0 p-6 text-white">
+                                <h3 class="text-xl font-bold mb-1">Mitrovic → Pristina</h3>
+                                <p class="text-sm opacity-90">From $4 • 2h 15m</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Route 2 -->
+                    <div class="group cursor-pointer" onclick="quickSearch('Boston', 'New York')">
+                        <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                            <img src="https://www.roadunraveled.com/wp-content/uploads/2019/07/kosovo-top.jpg" alt="Boston to NYC" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                            <div class="absolute bottom-0 left-0 p-6 text-white">
+                                <h3 class="text-xl font-bold mb-1">Pristina → Podujeva</h3>
+                                <p class="text-sm opacity-90">From $4 • 1h 30m</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Route 3 -->
+                    <div class="group cursor-pointer" onclick="quickSearch('Philadelphia', 'Chicago')">
+                        <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                            <img src="https://www.kosovo-info.com/wp-content/uploads/2019/08/peja-city-centre.jpg" alt="Philly to Chicago" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                            <div class="absolute bottom-0 left-0 p-6 text-white">
+                                <h3 class="text-xl font-bold mb-1">Pristina → Peja</h3>
+                                <p class="text-sm opacity-90">From $4 • 2 h</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features" class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Why Choose Trainkos?</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg transition">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="zap" class="w-8 h-8 text-blue-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Instant Booking</h3>
+                        <p class="text-gray-600 text-sm">Book your tickets in less than 2 minutes with our streamlined process.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg transition">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="shield-check" class="w-8 h-8 text-green-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Secure Payments</h3>
+                        <p class="text-gray-600 text-sm">256-bit encryption ensures your payment data is always safe.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg transition">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="smartphone" class="w-8 h-8 text-purple-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Mobile Tickets</h3>
+                        <p class="text-gray-600 text-sm">No printing needed. Show your digital ticket on your phone.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg transition">
+                        <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="clock" class="w-8 h-8 text-orange-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Real-time Updates</h3>
+                        <p class="text-gray-600 text-sm">Get instant notifications about delays or platform changes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Search Results View (Hidden by default) -->
+    <div id="searchResults" class="hidden pt-24 pb-12 min-h-screen bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <button onclick="showHome()" class="mb-6 flex items-center text-gray-600 hover:text-blue-600 transition">
+                <i data-lucide="arrow-left" class="w-5 h-5 mr-2"></i>
+                Back to Search
+            </button>
+
+            <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900" id="routeTitle">New York → Washington DC</h2>
+                        <p class="text-gray-600 mt-1" id="dateDisplay">December 15, 2024 • 1 Passenger</p>
+                    </div>
+                    <button onclick="modifySearch()" class="text-blue-600 font-medium hover:underline">Modify Search</button>
+                </div>
+            </div>
+
+            <div class="space-y-4" id="trainsList">
+                <!-- Train cards will be injected here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Seat Selection View (Hidden by default) -->
+    <div id="seatSelection" class="hidden pt-24 pb-12 min-h-screen bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <button onclick="backToResults()" class="mb-6 flex items-center text-gray-600 hover:text-blue-600 transition">
+                <i data-lucide="arrow-left" class="w-5 h-5 mr-2"></i>
+                Back to Trains
+            </button>
+
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl font-bold mb-2">Select Your Seats</h2>
+                <p class="text-gray-600 mb-6" id="seatTrainInfo">Train #1234 • Economy Class</p>
+
+                <!-- Train Layout -->
+                <div class="flex flex-col items-center mb-8">
+                    <div class="w-full max-w-2xl bg-gray-100 rounded-3xl p-8 relative">
+                        <!-- Front -->
+                        <div class="text-center mb-8 text-gray-400 font-medium tracking-widest">FRONT</div>
+                        
+                        <!-- Seats Grid -->
+                        <div class="grid grid-cols-4 gap-4 max-w-md mx-auto" id="seatMap">
+                            <!-- Seats generated by JS -->
+                        </div>
+
+                        <!-- Legend -->
+                        <div class="flex justify-center gap-6 mt-8 text-sm">
+                            <div class="flex items-center gap-2">
+                                <div class="w-6 h-6 rounded bg-white border-2 border-gray-300"></div>
+                                <span>Available</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-6 h-6 rounded bg-blue-600"></div>
+                                <span>Selected</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-6 h-6 rounded bg-gray-400"></div>
+                                <span>Occupied</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center border-t pt-6">
+                    <div>
+                        <p class="text-sm text-gray-600">Selected Seats: <span id="selectedSeats" class="font-semibold text-blue-600">None</span></p>
+                        <p class="text-2xl font-bold text-gray-900 mt-1" id="seatTotal">$0</p>
+                    </div>
+                    <button onclick="proceedToDetails()" id="continueBtn" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        Continue
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Passenger Details View -->
+    <div id="passengerDetails" class="hidden pt-24 pb-12 min-h-screen bg-gray-50">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <button onclick="backToSeats()" class="mb-6 flex items-center text-gray-600 hover:text-blue-600 transition">
+                <i data-lucide="arrow-left" class="w-5 h-5 mr-2"></i>
+                Back to Seats
+            </button>
+
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl font-bold mb-6">Passenger Details</h2>
+                
+                <form id="passengerForm" onsubmit="proceedToPayment(event)" class="space-y-6">
+                    <div id="passengerFormsContainer">
+                        <!-- Generated by JS based on passenger count -->
+                    </div>
+
+                    <div class="border-t pt-6">
+                        <h3 class="text-lg font-semibold mb-4">Contact Information</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <input type="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="john@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                                <input type="tel" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="+1 (555) 123-4567">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center border-t pt-6">
+                        <div>
+                            <p class="text-2xl font-bold text-gray-900" id="detailsTotal">$0</p>
+                        </div>
+                        <button type="submit" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                            Proceed to Payment
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment View -->
+    <div id="paymentView" class="hidden pt-24 pb-12 min-h-screen bg-gray-50">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <button onclick="backToDetails()" class="mb-6 flex items-center text-gray-600 hover:text-blue-600 transition">
+                <i data-lucide="arrow-left" class="w-5 h-5 mr-2"></i>
+                Back to Details
+            </button>
+
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl font-bold mb-6">Payment</h2>
+                
+                <div class="bg-blue-50 rounded-lg p-4 mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-gray-600">Train Fare</span>
+                        <span class="font-semibold" id="fareAmount">$0</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-gray-600">Service Fee</span>
+                        <span class="font-semibold">$5.00</span>
+                    </div>
+                    <div class="border-t border-blue-200 pt-2 flex justify-between items-center">
+                        <span class="font-bold text-lg">Total</span>
+                        <span class="font-bold text-lg text-blue-600" id="paymentTotal">$0</span>
+                    </div>
+                </div>
+
+                <form onsubmit="processPayment(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Card Number</label>
+                        <div class="relative">
+                            <i data-lucide="credit-card" class="absolute left-3 top-3 w-5 h-5 text-gray-400"></i>
+                            <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Expiry Date</label>
+                            <input type="text" placeholder="MM/YY" maxlength="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">CVV</label>
+                            <input type="text" placeholder="123" maxlength="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Cardholder Name</label>
+                        <input type="text" placeholder="John Doe" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required>
+                    </div>
+
+                    <button type="submit" id="payBtn" class="w-full bg-blue-600 text-white py-4 rounded-lg font-semibold text-lg hover:bg-blue-700 transition flex items-center justify-center space-x-2 mt-6">
+                        <span>Pay Now</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation View -->
+    <div id="confirmationView" class="hidden pt-24 pb-12 min-h-screen bg-gray-50">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="bg-white rounded-xl shadow-lg p-8 md:p-12">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="check" class="w-10 h-10 text-green-600"></i>
+                </div>
+                
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Booking Confirmed!</h2>
+                <p class="text-gray-600 mb-8">Your tickets have been booked successfully.</p>
+
+                <div class="bg-gray-50 rounded-lg p-6 text-left mb-8">
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p class="text-sm text-gray-600">Booking Reference</p>
+                            <p class="font-bold text-lg" id="bookingRef">#RW123456</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Train</p>
+                            <p class="font-bold text-lg" id="confTrain">Express 101</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Date & Time</p>
+                            <p class="font-bold" id="confDate">Dec 15, 2024 • 10:00 AM</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Seats</p>
+                            <p class="font-bold" id="confSeats">12A, 12B</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="downloadTicket()" class="flex items-center justify-center space-x-2 bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                        <i data-lucide="download" class="w-5 h-5"></i>
+                        <span>Download Ticket</span>
+                    </button>
+                    <button onclick="showHome()" class="flex items-center justify-center space-x-2 bg-gray-200 text-gray-800 px-6 py-3 rounded-lg font-semibold hover:bg-gray-300 transition">
+                        <span>Book Another</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Bookings View -->
+    <div id="myBookings" class="hidden pt-24 pb-12 min-h-screen bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <button onclick="showHome()" class="mb-6 flex items-center text-gray-600 hover:text-blue-600 transition">
+                <i data-lucide="arrow-left" class="w-5 h-5 mr-2"></i>
+                Back to Home
+            </button>
+
+            <h2 class="text-3xl font-bold mb-8">My Bookings</h2>
+
+            <div id="bookingsList" class="space-y-4">
+                <div class="bg-white rounded-xl shadow-md p-6 text-center text-gray-500">
+                    No bookings found. Book your first trip today!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12" id="mainFooter">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i data-lucide="train-front" class="w-6 h-6 text-blue-400"></i>
+                        <span class="text-lg font-bold">Trainkos</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Your trusted partner for comfortable and reliable train travel across the nation.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white transition">About</a></li>
+                        <li><a href="schedule.html" class="hover:text-white transition">Schedule</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition">Cancellation</a></li>
+                        <li><a href="#" class="hover:text-white transition">Refunds</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Newsletter</h4>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="bg-gray-800 text-white px-4 py-2 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-full">
+                        <button class="bg-blue-600 px-4 py-2 rounded-r-lg hover:bg-blue-700 transition">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2024 Trainkos. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Global state
+        let currentSearch = {};
+        let selectedTrain = null;
+        let selectedSeats = [];
+        let bookings = JSON.parse(localStorage.getItem('railway_bookings') || '[]');
+
+        // Set default date to tomorrow
+        document.getElementById('travelDate').valueAsDate = new Date(Date.now() + 24 * 60 * 60 * 1000);
+
+        // Check for schedule booking redirect
+        const scheduleBooking = localStorage.getItem('schedule_booking');
+        if (scheduleBooking) {
+            const booking = JSON.parse(scheduleBooking);
+            document.getElementById('fromStation').value = booking.from;
+            document.getElementById('toStation').value = booking.to;
+            document.getElementById('travelDate').valueAsDate = new Date(Date.now() + 24 * 60 * 60 * 1000);
+            localStorage.removeItem('schedule_booking');
+            
+            // Auto scroll to search form
+            setTimeout(() => {
+                document.getElementById('searchForm').scrollIntoView({ behavior: 'smooth' });
+            }, 500);
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Navigation functions
+        function hideAllViews() {
+            document.getElementById('mainContent').classList.add('hidden');
+            document.getElementById('searchResults').classList.add('hidden');
+            document.getElementById('seatSelection').classList.add('hidden');
+            document.getElementById('passengerDetails').classList.add('hidden');
+            document.getElementById('paymentView').classList.add('hidden');
+            document.getElementById('confirmationView').classList.add('hidden');
+            document.getElementById('myBookings').classList.add('hidden');
+            document.getElementById('mainFooter').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function showHome() {
+            hideAllViews();
+            document.getElementById('mainContent').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function showMyBookings() {
+            hideAllViews();
+            document.getElementById('myBookings').classList.remove('hidden');
+            renderBookings();
+            lucide.createIcons();
+        }
+
+        // Search functionality
+        function handleSearch(e) {
+            e.preventDefault();
+            
+            const from = document.getElementById('fromStation').value;
+            const to = document.getElementById('toStation').value;
+            const date = document.getElementById('travelDate').value;
+            const passengers = document.getElementById('passengers').value;
+
+            if (from === to) {
+                alert('Please select different stations for origin and destination.');
+                return;
+            }
+
+            currentSearch = { from, to, date, passengers };
+            
+            hideAllViews();
+            document.getElementById('searchResults').classList.remove('hidden');
+            
+            document.getElementById('routeTitle').textContent = `${from} → ${to}`;
+            document.getElementById('dateDisplay').textContent = `${new Date(date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} • ${passengers} Passenger${passengers > 1 ? 's' : ''}`;
+            
+            generateTrainResults();
+            lucide.createIcons();
+        }
+
+        function quickSearch(from, to) {
+            document.getElementById('fromStation').value = from;
+            document.getElementById('toStation').value = to;
+            document.getElementById('travelDate').valueAsDate = new Date(Date.now() + 24 * 60 * 60 * 1000);
+            
+            // Scroll to search form on mobile
+            if (window.innerWidth < 768) {
+                document.getElementById('searchForm').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function modifySearch() {
+            showHome();
+            document.getElementById('searchForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Generate mock train data
+        function generateTrainResults() {
+            const trainsList = document.getElementById('trainsList');
+            trainsList.innerHTML = '';
+            
+            const trainTypes = ['Express', 'Local', 'High-Speed'];
+            const basePrice = Math.floor(Math.random() * 50) + 30;
+            
+            for (let i = 0; i < 4; i++) {
+                const trainNum = 100 + i;
+                const type = trainTypes[Math.floor(Math.random() * trainTypes.length)];
+                const price = basePrice + (i * 15);
+                const duration = type === 'High-Speed' ? '2h 45m' : type === 'Express' ? '3h 15m' : '4h 30m';
+                const departure = `${8 + i}:00 AM`;
+                const arrival = `${11 + i}:30 AM`;
+                
+                const trainCard = document.createElement('div');
+                trainCard.className = 'bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition cursor-pointer border border-transparent hover:border-blue-200';
+                trainCard.onclick = () => selectTrain({ trainNum, type, price, duration, departure, arrival });
+                
+                trainCard.innerHTML = `
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">${type}</span>
+                                <span class="text-gray-500 text-sm">#${trainNum}</span>
+                            </div>
+                            <div class="flex items-center gap-4 mb-2">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-gray-900">${departure}</div>
+                                    <div class="text-sm text-gray-600">${currentSearch.from}</div>
+                                </div>
+                                <div class="flex flex-col items-center px-4">
+                                    <div class="text-xs text-gray-500 mb-1">${duration}</div>
+                                    <div class="w-24 h-0.5 bg-gray-300 relative">
+                                        <div class="absolute -top-1.5 left-1/2 transform -translate-x-1/2">
+                                            <i data-lucide="train-front" class="w-4 h-4 text-gray-400"></i>
+                                        </div>
+                                    </div>
+                                    <div class="text-xs text-gray-500 mt-1">Direct</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-gray-900">${arrival}</div>
+                                    <div class="text-sm text-gray-600">${currentSearch.to}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-row md:flex-col items-center md:items-end gap-4 w-full md:w-auto">
+                            <div class="text-left md:text-right">
+                                <div class="text-2xl font-bold text-blue-600">$${price}</div>
+                                <div class="text-sm text-gray-500">per person</div>
+                            </div>
+                            <button class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition w-full md:w-auto">
+                                Select
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                trainsList.appendChild(trainCard);
+            }
+        }
+
+        function backToResults() {
+            hideAllViews();
+            document.getElementById('searchResults').classList.remove('hidden');
+        }
+
+        // Seat Selection
+        function selectTrain(train) {
+            selectedTrain = train;
+            selectedSeats = [];
+            hideAllViews();
+            document.getElementById('seatSelection').classList.remove('hidden');
+            document.getElementById('seatTrainInfo').textContent = `Train #${train.trainNum} • ${train.type} • $${train.price}`;
+            generateSeatMap();
+            updateSeatSelection();
+        }
+
+        function generateSeatMap() {
+            const container = document.getElementById('seatMap');
+            container.innerHTML = '';
+            
+            // Create 32 seats (8 rows x 4 columns with aisle)
+            for (let row = 1; row <= 8; row++) {
+                for (let col = 0; col < 4; col++) {
+                    if (col === 2) continue; // Aisle
+                    
+                    const seatNum = `${row}${String.fromCharCode(65 + (col > 2 ? col - 1 : col))}`;
+                    const isOccupied = Math.random() < 0.3; // 30% occupied
+                    
+                    const seat = document.createElement('button');
+                    seat.className = `w-12 h-12 rounded-lg font-semibold text-sm transition-all transform hover:scale-110 ${
+                        isOccupied 
+                            ? 'bg-gray-400 text-gray-600 cursor-not-allowed' 
+                            : 'bg-white border-2 border-gray-300 text-gray-700 hover:border-blue-400'
+                    }`;
+                    seat.textContent = seatNum;
+                    seat.disabled = isOccupied;
+                    seat.onclick = () => toggleSeat(seatNum, seat);
+                    
+                    container.appendChild(seat);
+                }
+            }
+        }
+
+        function toggleSeat(seatNum, element) {
+            if (selectedSeats.includes(seatNum)) {
+                selectedSeats = selectedSeats.filter(s => s !== seatNum);
+                element.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
+                element.classList.add('bg-white', 'text-gray-700', 'border-gray-300');
+            } else {
+                if (selectedSeats.length >= parseInt(currentSearch.passengers)) {
+                    alert(`You can only select ${currentSearch.passengers} seat(s)`);
+                    return;
+                }
+                selectedSeats.push(seatNum);
+                element.classList.remove('bg-white', 'text-gray-700', 'border-gray-300');
+                element.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+            }
+            updateSeatSelection();
+        }
+
+        function updateSeatSelection() {
+            const seatsText = selectedSeats.length > 0 ? selectedSeats.join(', ') : 'None';
+            document.getElementById('selectedSeats').textContent = seatsText;
+            
+            const total = selectedTrain.price * selectedSeats.length;
+            document.getElementById('seatTotal').textContent = `$${total}`;
+            
+            document.getElementById('continueBtn').disabled = selectedSeats.length !== parseInt(currentSearch.passengers);
+        }
+
+        function proceedToDetails() {
+            hideAllViews();
+            document.getElementById('passengerDetails').classList.remove('hidden');
+            generatePassengerForms();
+            document.getElementById('detailsTotal').textContent = `$${selectedTrain.price * selectedSeats.length}`;
+        }
+
+        function backToSeats() {
+            hideAllViews();
+            document.getElementById('seatSelection').classList.remove('hidden');
+        }
+
+        // Passenger Forms
+        function generatePassengerForms() {
+            const container = document.getElementById('passengerFormsContainer');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < parseInt(currentSearch.passengers); i++) {
+                const div = document.createElement('div');
+                div.className = 'border rounded-lg p-4 bg-gray-50';
+                div.innerHTML = `
+                    <h4 class="font-semibold mb-3 text-gray-700">Passenger ${i + 1} (Seat: ${selectedSeats[i]})</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                            <input type="text" required name="fname${i}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="John">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                            <input type="text" required name="lname${i}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Doe">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Age</label>
+                            <input type="number" required min="1" max="120" name="age${i}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="25">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">ID Type</label>
+                            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                                <option>Passport</option>
+                                <option>Driver's License</option>
+                                <option>State ID</option>
+                            </select>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            }
+        }
+
+        function proceedToPayment(e) {
+            e.preventDefault();
+            hideAllViews();
+            document.getElementById('paymentView').classList.remove('hidden');
+            const fare = selectedTrain.price * selectedSeats.length;
+            document.getElementById('fareAmount').textContent = `$${fare}`;
+            document.getElementById('paymentTotal').textContent = `$${fare + 5}`;
+        }
+
+        function backToDetails() {
+            hideAllViews();
+            document.getElementById('passengerDetails').classList.remove('hidden');
+        }
+
+        // Payment Processing
+        function processPayment(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('payBtn');
+            btn.innerHTML = '<div class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div><span>Processing...</span>';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                const booking = {
+                    id: 'RW' + Date.now().toString().slice(-6),
+                    train: selectedTrain,
+                    seats: selectedSeats,
+                    route: `${currentSearch.from} → ${currentSearch.to}`,
+                    date: currentSearch.date,
+                    total: selectedTrain.price * selectedSeats.length + 5,
+                    timestamp: new Date().toISOString()
+                };
+                
+                bookings.unshift(booking);
+                localStorage.setItem('railway_bookings', JSON.stringify(bookings));
+                
+                document.getElementById('bookingRef').textContent = '#' + booking.id;
+                document.getElementById('confTrain').textContent = `Train #${selectedTrain.trainNum}`;
+                document.getElementById('confDate').textContent = `${new Date(currentSearch.date).toLocaleDateString()} • ${selectedTrain.departure}`;
+                document.getElementById('confSeats').textContent = selectedSeats.join(', ');
+                
+                hideAllViews();
+                document.getElementById('confirmationView').classList.remove('hidden');
+                document.getElementById('mainFooter').classList.add('hidden');
+                
+                btn.innerHTML = '<span>Pay Now</span><i data-lucide="arrow-right" class="w-5 h-5"></i>';
+                btn.disabled = false;
+                lucide.createIcons();
+            }, 2000);
+        }
+
+        function downloadTicket() {
+            alert('Ticket downloaded! (Demo feature)');
+        }
+
+        // My Bookings
+        function renderBookings() {
+            const container = document.getElementById('bookingsList');
+            
+            if (bookings.length === 0) {
+                container.innerHTML = '<div class="bg-white rounded-xl shadow-md p-6 text-center text-gray-500">No bookings found. Book your first trip today!</div>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            bookings.forEach(booking => {
+                const div = document.createElement('div');
+                div.className = 'bg-white rounded-xl shadow-md p-6';
+                div.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <p class="text-sm text-gray-500">Booking Ref: <span class="font-semibold text-gray-900">#${booking.id}</span></p>
+                            <h3 class="text-lg font-bold text-gray-900 mt-1">${booking.route}</h3>
+                            <p class="text-gray-600">${new Date(booking.date).toLocaleDateString()} • ${booking.train.departure}</p>
+                        </div>
+                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">Confirmed</span>
+                    </div>
+                    <div class="border-t pt-4 flex justify-between items-center">
+                        <div>
+                            <p class="text-sm text-gray-600">Seats: <span class="font-semibold">${booking.seats.join(', ')}</span></p>
+                            <p class="text-sm text-gray-600">Train: <span class="font-semibold">#${booking.train.trainNum}</span></p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xl font-bold text-blue-600">$${booking.total}</p>
+                            <button onclick="alert('Ticket downloaded!')" class="text-blue-600 text-sm hover:underline mt-1">Download Ticket</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
